@@ -22,27 +22,27 @@ public class VehicleController {
 	@Autowired
 	VehicleService vs;	
 	
-	@PostMapping("/add")
+	@PostMapping("/add-vehicle")
 	public void addVehicle(@RequestBody Vehicle v) {
 		vs.addVehicle(v);
 	}
 
-	@GetMapping("/getall")
+	@GetMapping("/get-all-vehicles")
 	public List<Vehicle> getAllVehicles() {
 		return vs.getAllVehicles();
 	}
 	
-	@GetMapping("/get/{id}")
+	@GetMapping("/get-vehicle-by-id/{id}")
 	public Vehicle getVehiclesByID(@PathVariable int id) {
 		return vs.getVehiclesByID(id);
 	}
 
-	@PutMapping("/update/{id}")
+	@PutMapping("/update-vehicle/{id}")
 	public void updateVehicle(@PathVariable int id, @RequestBody  Vehicle vehicle) {	
 		vs.updateVehicle(id, vehicle);
 	}
 
-	@DeleteMapping("/delete/{id}")
+	@DeleteMapping("/delete-vehicle/{id}")
 	public void deleteVehicle(@PathVariable int id) {
 		vs.deleteVehicle(id);
 	}
